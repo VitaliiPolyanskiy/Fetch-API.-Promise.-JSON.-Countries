@@ -10,7 +10,7 @@ const App: React.FC = () => {
   useEffect(() => {
     fetch("/countries.json")
       .then((res) => {
-        if (!res.ok) throw new Error("Ошибка загрузки JSON");
+        if (!res.ok) throw new Error("Помилка завантаження JSON");
         return res.json();
       })
       .then((data: CountriesMap) => {
@@ -25,9 +25,9 @@ const App: React.FC = () => {
 
   return (
     <div className="app">
-      <h1>Страны и столицы</h1>
+      <h1>Країни та столиці</h1>
 
-      {loading && <div>Загрузка…</div>}
+      {loading && <div className="status">Завантаження…</div>}
       {error && <div className="error">{error}</div>}
       {countries && <CountriesList countries={countries} />}
     </div>
